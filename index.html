@@ -321,6 +321,56 @@ header img{width:42px;height:42px}
 <div><h1 id="brandTitle">G³ Productions</h1></div>
 </header>
 
+<!-- RAKESH BIRTHDAY COUNTDOWN -->
+<div id="bdayBox">
+<div id="bdayLabel">🎂 Rakesh Birthday in</div>
+<div id="bdayTimer"></div>
+</div>
+
+<style>
+#bdayBox{
+width:min(900px,92%);margin:18px auto 0;padding:16px;text-align:center;
+border:1px solid var(--line);border-radius:18px;
+background:rgba(245,185,66,.07);
+}
+#bdayLabel{font-size:14px;font-weight:800}
+#bdayTimer{
+margin-top:8px;color:var(--accent);font-weight:900;
+font-size:clamp(20px,5vw,32px);font-variant-numeric:tabular-nums;
+}
+</style>
+
+<script>
+(()=>{
+const target=new Date('2027-01-02T00:00:00+05:30').getTime();
+const label=document.getElementById('bdayLabel');
+const timer=document.getElementById('bdayTimer');
+
+function update(){
+const left=target-Date.now();
+
+if(left<=0){
+label.style.display='none';
+timer.style.marginTop='0';
+timer.textContent='🎉 Happy Birthday Rakesh!! 🎂';
+return;
+}
+
+const s=Math.ceil(left/1000);
+const d=Math.floor(s/86400);
+const h=Math.floor(s/3600)%24;
+const m=Math.floor(s/60)%60;
+
+timer.textContent=`${d}d ${h}h ${m}m ${s%60}s`;
+setTimeout(update,1000);
+}
+
+update();
+})();
+</script>
+
+<!-- RAKESH BIRTHDAY COUNTDOWN -->
+
 <main>
 
 <div class="section-heading">
